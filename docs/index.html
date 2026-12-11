@@ -553,7 +553,7 @@
         <div class="card">
           <span class="lbl">연습 장소</span>
           <div class="big serif">제주시 화북공단 연습실</div>
-          <p class="next-practice" id="nextPractice">다음 연습은 <b>12월 22일(화) 19:30</b>입니다.<br />12월 15일(화)과 12월 18일(금)은 울산 전지훈련으로 연습이 없습니다.</p>
+          <p class="next-practice" id="nextPractice">연주회 다음 주는 정비기간이라 12월 15일(화)과 12월 18일(금)은 연습이 없습니다.<br />다음 연습은 <b>12월 22일(화) 19:30</b>입니다.</p>
         </div>
       </div>
     </div>
@@ -783,8 +783,8 @@
   var np = document.getElementById('nextPractice');
   var now = new Date(), days = ['일','월','화','수','목','금','토'];
   var concertDays = ['2026-12-11','2027-04-24'];
-  /* 울산 전지훈련으로 연습이 없는 날 */
-  var noPracticeDays = {'2026-12-15':'울산 전지훈련','2026-12-18':'울산 전지훈련'};
+  /* 연주회 다음 주 정비기간이라 연습이 없는 날 */
+  var noPracticeDays = {'2026-12-15':'정비기간','2026-12-18':'정비기간'};
   function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function fmt(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일('+days[d.getDay()]+')'; }
   var todayIsConcert = concertDays.indexOf(key(now)) >= 0;
@@ -803,12 +803,12 @@
     var label = i===0 ? '오늘 '+fmt(d2) : (i===1 ? '내일 '+fmt(d2) : fmt(d2));
     var msg = '';
     if(todayIsConcert) msg += '오늘은 정기연주회 날이라 연습 대신 공연이 열립니다.<br />';
-    else if(todayNoPractice) msg += '오늘은 '+todayNoPractice+'으로 연습이 없습니다.<br />';
-    msg += '다음 연습은 <b>'+label+' 19:30</b>입니다.';
+    else if(todayNoPractice) msg += '오늘은 '+todayNoPractice+'이라 연습이 없습니다.<br />';
     var upcoming = skipped.filter(function(d){ return key(d) !== key(now); });
     if(upcoming.length){
-      msg += '<br />'+upcoming.map(fmt).join('과 ')+'은 울산 전지훈련으로 연습이 없습니다.';
+      msg += '연주회 다음 주는 정비기간이라 '+upcoming.map(fmt).join('과 ')+'은 연습이 없습니다.<br />';
     }
+    msg += '다음 연습은 <b>'+label+' 19:30</b>입니다.';
     np.innerHTML = msg;
     break;
   }
