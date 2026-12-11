@@ -211,6 +211,9 @@
   .practice .big{font-size:clamp(26px,3.6vw,36px);font-weight:900;line-height:1.25;margin:6px 0 8px}
   .practice .lbl{color:var(--red);font-weight:900;letter-spacing:.16em;font-size:13px}
   .practice p{color:var(--muted);margin:0}
+  .practice .next-practice{margin-top:14px;background:var(--chip);border-radius:12px;
+    padding:12px 14px;color:var(--ink);font-size:15px;line-height:1.55}
+  .practice .next-practice b{color:var(--red)}
 
   /* 공연·활동 */
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
@@ -550,7 +553,7 @@
         <div class="card">
           <span class="lbl">연습 장소</span>
           <div class="big serif">제주시 화북공단 연습실</div>
-          <p id="nextPractice">다음 연습일을 계산하고 있어요.</p>
+          <p class="next-practice" id="nextPractice">다음 연습은 <b>12월 22일(화) 19:30</b>입니다.<br />12월 15일(화)과 12월 18일(금)은 울산 전지훈련으로 연습이 없습니다.</p>
         </div>
       </div>
     </div>
@@ -776,22 +779,38 @@
   }
   tick();
 
-  /* 다음 연습일 (화·금) */
+  /* 다음 연습일 (화·금) — 공연일과 휴연일은 건너뜀 */
   var np = document.getElementById('nextPractice');
   var now = new Date(), days = ['일','월','화','수','목','금','토'];
   var concertDays = ['2026-12-11','2027-04-24'];
+  /* 울산 전지훈련으로 연습이 없는 날 */
+  var noPracticeDays = {'2026-12-15':'울산 전지훈련','2026-12-18':'울산 전지훈련'};
   function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function fmt(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일('+days[d.getDay()]+')'; }
   var todayIsConcert = concertDays.indexOf(key(now)) >= 0;
-  for(var i=0;i<10;i++){
+  var todayNoPractice = noPracticeDays[key(now)] || null;
+  var skipped = [];
+  for(var i=0;i<21;i++){
     var d2 = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
     var dow = d2.getDay();
-    if(dow===2 || dow===5){
-      if(i===0 && (now.getHours()>=22 || todayIsConcert)) continue;
-      var label = i===0 ? '오늘' : (i===1 ? '내일' : (d2.getMonth()+1)+'월 '+d2.getDate()+'일');
-      np.textContent = (todayIsConcert ? '오늘은 정기연주회 날이라 연습 대신 공연이 열립니다. ' : '')
-        + '다음 연습은 '+label+'('+days[dow]+') 저녁 7시 30분입니다.';
-      break;
+    if(dow!==2 && dow!==5) continue;
+    if(i===0 && now.getHours()>=22) continue;
+    if(concertDays.indexOf(key(d2)) >= 0) continue;
+    if(noPracticeDays[key(d2)]){
+      if(i>0 || now.getHours()<22) skipped.push(d2);
+      continue;
     }
+    var label = i===0 ? '오늘 '+fmt(d2) : (i===1 ? '내일 '+fmt(d2) : fmt(d2));
+    var msg = '';
+    if(todayIsConcert) msg += '오늘은 정기연주회 날이라 연습 대신 공연이 열립니다.<br />';
+    else if(todayNoPractice) msg += '오늘은 '+todayNoPractice+'으로 연습이 없습니다.<br />';
+    msg += '다음 연습은 <b>'+label+' 19:30</b>입니다.';
+    var upcoming = skipped.filter(function(d){ return key(d) !== key(now); });
+    if(upcoming.length){
+      msg += '<br />'+upcoming.map(fmt).join('과 ')+'은 울산 전지훈련으로 연습이 없습니다.';
+    }
+    np.innerHTML = msg;
+    break;
   }
 
   /* 공연 종류 탭 */
