@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jazzcla.github.io/hallawind/sitemap.xml
