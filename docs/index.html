@@ -332,7 +332,6 @@
     border-radius:20px;padding:22px;box-shadow:var(--shadow);align-items:flex-start}
   .news-poster{position:relative;display:block;flex:none;width:176px;padding:0;border:0;background:none;
     cursor:zoom-in;border-radius:14px}
-  a.news-poster{cursor:pointer;text-decoration:none}
   .news-poster img{width:100%;aspect-ratio:702/1000;object-fit:cover;border-radius:14px;
     box-shadow:0 14px 32px rgba(6,44,99,.22)}
   .news-poster:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -988,16 +987,10 @@
       var n = x.n;
       var el = document.createElement('article');
       el.className = 'news-card' + (isPast ? ' past' : '');
-      var poster = document.createElement(n.link ? 'a' : 'button');
+      var poster = document.createElement('button');
+      poster.type = 'button';
       poster.className = 'news-poster';
-      if(n.link){
-        poster.href = n.link;
-        poster.target = '_blank';
-        poster.rel = 'noopener noreferrer';
-        poster.setAttribute('aria-label', n.title+' 인스타그램 게시물 새 탭에서 보기');
-      } else {
-        poster.setAttribute('aria-label', n.title+' 포스터 크게 보기');
-      }
+      poster.setAttribute('aria-label', n.title+' 포스터 크게 보기');
       var img = document.createElement('img');
       img.loading = 'lazy'; img.decoding = 'async';
       img.src = n.img;
@@ -1009,9 +1002,7 @@
         badge.textContent = x.diff === 0 ? '오늘' : 'D-'+x.diff;
         poster.appendChild(badge);
       }
-      if(!n.link){
-        poster.addEventListener('click', function(){ openPoster(n, poster); });
-      }
+      poster.addEventListener('click', function(){ openPoster(n, poster); });
       el.appendChild(poster);
 
       var body = document.createElement('div');
