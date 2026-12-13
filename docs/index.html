@@ -140,6 +140,45 @@
   .hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.22;margin:20px 0 16px;letter-spacing:-.02em;font-weight:900}
   .hero h1 em{font-style:normal;color:var(--gold-soft)}
   .hero .lead{font-size:clamp(16px,2vw,19px);color:#d7e4f6;margin:0 0 30px;max-width:34em}
+  /* 첫 화면 검색 */
+  .hero-search{position:relative;max-width:560px;margin:-6px 0 24px}
+  .hero-search>svg{position:absolute;left:18px;top:29px;transform:translateY(-50%);width:21px;height:21px;
+    color:var(--blue);pointer-events:none;z-index:1}
+  .hero-search input{width:100%;min-height:58px;padding:14px 54px 14px 50px;border:2px solid transparent;
+    border-radius:16px;background:#fff;color:#14213a;font:inherit;font-size:17px;
+    box-shadow:0 16px 38px rgba(3,14,32,.35)}
+  .hero-search input::placeholder{color:#5b6b84}
+  .hero-search input:focus{outline:none;border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(201,162,75,.45),0 16px 38px rgba(3,14,32,.35)}
+  .hs-clear{position:absolute;right:9px;top:29px;transform:translateY(-50%);width:40px;height:40px;border:0;
+    border-radius:50%;background:#eaf1fa;color:#5b6b84;font-size:18px;line-height:1;cursor:pointer;
+    display:none;align-items:center;justify-content:center;z-index:1}
+  .hs-clear.on{display:flex}
+  .hs-clear:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .hs-results{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:60;background:var(--surface);
+    color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(3,14,32,.45);
+    max-height:min(62vh,540px);overflow-y:auto;padding:8px;text-align:left}
+  .hs-results[hidden]{display:none}
+  .hs-group{padding:13px 12px 3px;font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--red)}
+  .hs-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:12px;
+    background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:52px}
+  .hs-item:hover,.hs-item:focus-visible{background:var(--chip);outline:none}
+  .hs-item .hs-txt{flex:1;min-width:0}
+  .hs-item .hs-t{display:block;font-size:16px;font-weight:700;line-height:1.45;word-break:keep-all}
+  .hs-item .hs-s{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .hs-item .hs-arr{flex:none;color:var(--muted);font-weight:900;font-size:18px}
+  .hs-item mark{background:var(--gold-soft);color:var(--navy);border-radius:3px;padding:0 1px}
+  .hs-more{display:block;width:100%;padding:12px;border:0;border-radius:12px;background:none;font:inherit;
+    font-size:15px;font-weight:800;color:var(--blue);cursor:pointer;text-align:center;min-height:48px}
+  .hs-more:hover,.hs-more:focus-visible{background:var(--chip);outline:none}
+  @media (prefers-color-scheme: dark){ .hs-more{color:var(--gold-soft)} }
+  .hs-empty{padding:26px 16px;text-align:center;color:var(--muted);word-break:keep-all}
+  .hs-empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+  .search-flash{scroll-margin-top:110px;border-radius:14px;animation:searchFlash 2.4s ease}
+  @keyframes searchFlash{0%,55%{box-shadow:0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold) 22%,transparent)}
+    100%{box-shadow:0 0 0 3px transparent;background:transparent}}
+  @media (prefers-reduced-motion: reduce){ .search-flash{animation-duration:.01s} }
+  @media (max-width:860px){ .hero-search{max-width:none} .search-flash{scroll-margin-top:190px} }
   .cta{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;
     border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer}
@@ -519,6 +558,15 @@
         <h1 class="serif">제주를 울리는<br /><em>금빛 하모니</em>,<br />시민밴드 한라윈드앙상블</h1>
         <p class="lead">1993년 창단 이래 제주 시민들이 함께 모여 관악의 울림을 만들어 온 시민밴드입니다.
           정기연주회와 팝스 콘서트, 교류연주회로 지역사회와 음악의 기쁨을 나누고 있습니다.</p>
+        <div class="hero-search" id="heroSearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+          <input type="text" id="hsInput" inputmode="search" autocomplete="off"
+            placeholder="곡명, 연주회, 기사 검색"
+            aria-label="홈페이지 검색 (곡명, 연주회, 기사, 사진첩 앨범, 단원 소식)"
+            aria-expanded="false" aria-controls="hsResults" />
+          <button type="button" class="hs-clear" id="hsClear" aria-label="검색어 지우기">✕</button>
+          <div class="hs-results" id="hsResults" role="region" aria-label="검색 결과" hidden></div>
+        </div>
         <div class="cta">
           <a class="btn btn-red" href="#today">다음 공연 보기</a>
           <a class="btn btn-ghost" href="#join">함께 연주하기</a>
@@ -1395,6 +1443,267 @@
   }, { passive: false });
   lb.addEventListener('gesturestart', function(e){ e.preventDefault(); });
   lb.addEventListener('dblclick', function(e){ e.preventDefault(); });
+
+  /* 첫 화면 검색: 연주 곡목 · 사진첩 앨범 · 언론 보도 · 단원 소식 · 공연 및 활동 */
+  var hsWrap = document.getElementById('heroSearch');
+  var hsInput = document.getElementById('hsInput');
+  var hsClear = document.getElementById('hsClear');
+  var hsResults = document.getElementById('hsResults');
+  var hsIndex = null;
+  function hsNorm(s){ return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function hsEsc(s){
+    return String(s || '').replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function hsMark(text, words){
+    var out = hsEsc(text);
+    var pats = words.filter(function(w){ return w.length > 0; })
+      .sort(function(a, b){ return b.length - a.length; })
+      .map(function(w){ return hsEsc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    if(!pats.length) return out;
+    return out.replace(new RegExp('(' + pats.join('|') + ')', 'gi'), '<mark>$1</mark>');
+  }
+  function hsBuild(){
+    var idx = {songs:[], repConcerts:[], albums:[], press:[], news:[], guide:[]};
+    var repItems = document.querySelectorAll('#repList .rep-item');
+    if(!repItems.length) return false; /* 연주 곡목이 아직 그려지지 않았으면 다음 입력 때 다시 시도 */
+    repItems.forEach(function(item){
+      var titleEl = item.querySelector('.rep-title');
+      if(!titleEl) return;
+      var name = titleEl.textContent.trim();
+      var metaEl = item.querySelector('.rep-meta');
+      var date = metaEl ? metaEl.textContent.trim() : '';
+      var rows = item.querySelectorAll('.rep-song');
+      idx.repConcerts.push({title:name, sub:(date ? date + ' · ' : '') + rows.length + '곡',
+        hay:hsNorm(name + ' ' + date)});
+      rows.forEach(function(row){
+        var b = row.querySelector('b');
+        var title = b ? b.textContent.trim() : '';
+        var cr = row.querySelector('.rep-credits');
+        var credits = cr ? cr.textContent.replace(/\s+/g, ' ').trim() : '';
+        idx.songs.push({title:title, sub:name + (credits ? ' · ' + credits : ''),
+          hay:hsNorm(title + ' ' + credits), titleHay:hsNorm(title)});
+      });
+    });
+    ALBUMS.forEach(function(a){
+      var ed = editionDate(a);
+      if(ed === '미확인') ed = '';
+      idx.albums.push({album:a, title:a[2],
+        sub:CAT_LABEL[a[0]] + (ed ? ' · ' + ed : '') + ' · 사진 ' + a[3] + '장',
+        hay:hsNorm(a[2] + ' ' + CAT_LABEL[a[0]] + ' ' + ed)});
+    });
+    document.querySelectorAll('.press-list li').forEach(function(li){
+      var ttl = li.querySelector('.ttl');
+      var outlet = li.querySelector('.outlet');
+      var time = li.querySelector('time');
+      var title = '';
+      if(ttl) ttl.childNodes.forEach(function(n){ if(n.nodeType === 3) title += n.textContent; });
+      title = title.trim() || (ttl ? ttl.textContent.trim() : '');
+      idx.press.push({el:li, title:title,
+        sub:(time ? time.textContent.trim() : '') + (outlet ? ' · ' + outlet.textContent.trim() : ''),
+        hay:hsNorm(title + ' ' + (outlet ? outlet.textContent : ''))});
+    });
+    NEWS.forEach(function(n){
+      idx.news.push({title:n.title,
+        sub:String(n.date || '').replace(/-/g, '.') + (n.place ? ' · ' + n.place : ''),
+        hay:hsNorm(n.title + ' ' + (n.place || '') + ' ' + (n.desc || ''))});
+    });
+    var panelLabel = {'panel-regular':'정기연주회', 'panel-pops':'팝스 콘서트', 'panel-exchange':'교류연주회'};
+    document.querySelectorAll('#concerts .timeline li').forEach(function(li){
+      var b = li.querySelector('b');
+      var span = li.querySelector('span');
+      var time = li.querySelector('time');
+      var panel = li.closest ? li.closest('.tab-panel') : null;
+      var label = panel ? (panelLabel[panel.id] || '') : '';
+      idx.guide.push({el:li, panelId:panel ? panel.id : '',
+        title:b ? b.textContent.trim() : '',
+        sub:(time ? time.textContent.trim() : '') + (label ? ' · ' + label : '') +
+          (span ? ' · ' + span.textContent.trim() : ''),
+        hay:hsNorm((b ? b.textContent : '') + ' ' + (span ? span.textContent : '') + ' ' + label)});
+    });
+    hsIndex = idx;
+    return true;
+  }
+  function hsClose(){
+    hsResults.hidden = true;
+    hsInput.setAttribute('aria-expanded', 'false');
+  }
+  function hsFlash(el){
+    if(!el) return;
+    el.classList.remove('search-flash');
+    void el.offsetWidth;
+    el.classList.add('search-flash');
+    setTimeout(function(){ el.classList.remove('search-flash'); }, 2500);
+  }
+  function hsScroll(el){
+    el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+    hsFlash(el);
+  }
+  function hsGoRepertoire(q){
+    hsClose();
+    var rep = document.getElementById('repSearch');
+    if(rep){
+      rep.value = q;
+      rep.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    document.getElementById('repertoire')
+      .scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+  }
+  function hsGoAlbum(a){
+    hsClose();
+    gtabs.forEach(function(t){
+      t.setAttribute('aria-selected', t.dataset.cat === a[0] ? 'true' : 'false');
+    });
+    renderAlbums(a[0]);
+    var list = ALBUMS.filter(function(x){ return x[0] === a[0]; });
+    var card = grid.children[list.indexOf(a)];
+    if(card) toggleAlbum(a, card); /* 앨범을 펼치고 그 자리로 이동 */
+  }
+  function hsGoNews(title){
+    hsClose();
+    var target = null;
+    document.querySelectorAll('.news-card h3').forEach(function(h){
+      if(!target && h.textContent.trim() === title) target = h.closest('article');
+    });
+    hsScroll(target || document.getElementById('news'));
+  }
+  function hsGoGuide(item){
+    hsClose();
+    if(item.panelId){
+      tabs.forEach(function(tab){ if(tab.dataset.panel === item.panelId) tab.click(); });
+    }
+    hsScroll(item.el);
+  }
+  function hsItem(item, words, onPick){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hs-item';
+    btn.innerHTML = '<span class="hs-txt"><span class="hs-t">' + hsMark(item.title, words) +
+      '</span>' + (item.sub ? '<span class="hs-s">' + hsMark(item.sub, words) + '</span>' : '') +
+      '</span><span class="hs-arr" aria-hidden="true">›</span>';
+    btn.addEventListener('click', onPick);
+    return btn;
+  }
+  function hsGroup(label){
+    var h = document.createElement('div');
+    h.className = 'hs-group';
+    h.textContent = label;
+    return h;
+  }
+  function hsRender(){
+    var q = hsInput.value.trim();
+    hsClear.classList.toggle('on', hsInput.value.length > 0);
+    if(!q){ hsClose(); return; }
+    if(!hsIndex && !hsBuild()){ hsClose(); return; }
+    var words = q.split(/\s+/).filter(Boolean);
+    var tokens = words.map(hsNorm).filter(Boolean);
+    function match(item){
+      return tokens.every(function(t){ return item.hay.indexOf(t) >= 0; });
+    }
+    var repConcerts = hsIndex.repConcerts.filter(match).slice(0, 3);
+    var allSongs = hsIndex.songs.filter(match);
+    allSongs.sort(function(x, y){
+      function score(s){
+        if(s.titleHay.indexOf(tokens[0]) === 0) return 0;
+        if(s.titleHay.indexOf(tokens[0]) >= 0) return 1;
+        return 2;
+      }
+      return score(x) - score(y);
+    });
+    var songs = allSongs.slice(0, 6);
+    var albums = hsIndex.albums.filter(match).slice(0, 4);
+    var press = hsIndex.press.filter(match).slice(0, 4);
+    var news = hsIndex.news.filter(match).slice(0, 3);
+    var guide = hsIndex.guide.filter(match).slice(0, 4);
+
+    hsResults.innerHTML = '';
+    var total = repConcerts.length + songs.length + albums.length +
+      press.length + news.length + guide.length;
+    if(!total){
+      var empty = document.createElement('div');
+      empty.className = 'hs-empty';
+      empty.innerHTML = '<b>검색 결과가 없어요</b>곡명·작곡자·연주회 이름으로 다시 검색해 보세요.';
+      hsResults.appendChild(empty);
+    } else {
+      if(repConcerts.length || songs.length){
+        hsResults.appendChild(hsGroup('연주 곡목'));
+        repConcerts.forEach(function(c){
+          hsResults.appendChild(hsItem(c, words, function(){ hsGoRepertoire(q); }));
+        });
+        songs.forEach(function(s){
+          hsResults.appendChild(hsItem(s, words, function(){ hsGoRepertoire(q); }));
+        });
+        if(allSongs.length > songs.length){
+          var more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'hs-more';
+          more.textContent = '연주 곡목에서 ‘' + q + '’ 결과 모두 보기 (' +
+            allSongs.length.toLocaleString('ko-KR') + '곡)';
+          more.addEventListener('click', function(){ hsGoRepertoire(q); });
+          hsResults.appendChild(more);
+        }
+      }
+      if(albums.length){
+        hsResults.appendChild(hsGroup('사진첩'));
+        albums.forEach(function(al){
+          hsResults.appendChild(hsItem(al, words, function(){ hsGoAlbum(al.album); }));
+        });
+      }
+      if(press.length){
+        hsResults.appendChild(hsGroup('언론 보도'));
+        press.forEach(function(p){
+          hsResults.appendChild(hsItem(p, words, function(){ hsClose(); hsScroll(p.el); }));
+        });
+      }
+      if(news.length){
+        hsResults.appendChild(hsGroup('단원 소식'));
+        news.forEach(function(n){
+          hsResults.appendChild(hsItem(n, words, function(){ hsGoNews(n.title); }));
+        });
+      }
+      if(guide.length){
+        hsResults.appendChild(hsGroup('공연 및 활동'));
+        guide.forEach(function(g){
+          hsResults.appendChild(hsItem(g, words, function(){ hsGoGuide(g); }));
+        });
+      }
+    }
+    hsResults.hidden = false;
+    hsInput.setAttribute('aria-expanded', 'true');
+    hsResults.scrollTop = 0;
+  }
+  hsInput.addEventListener('input', hsRender);
+  hsInput.addEventListener('focus', function(){ if(hsInput.value.trim()) hsRender(); });
+  hsInput.addEventListener('keydown', function(e){
+    if(e.isComposing || e.keyCode === 229) return; /* 한글 조합 중에는 동작하지 않음 */
+    if(e.key === 'Escape'){ hsClose(); return; }
+    var first = hsResults.querySelector('.hs-item, .hs-more');
+    if(!first || hsResults.hidden) return;
+    if(e.key === 'ArrowDown'){ e.preventDefault(); first.focus(); }
+    else if(e.key === 'Enter'){ e.preventDefault(); first.click(); }
+  });
+  hsResults.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ hsClose(); hsInput.focus(); return; }
+    if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var items = Array.prototype.slice.call(hsResults.querySelectorAll('.hs-item, .hs-more'));
+    var i = items.indexOf(document.activeElement);
+    if(i < 0) return;
+    e.preventDefault();
+    if(e.key === 'ArrowDown' && items[i + 1]) items[i + 1].focus();
+    else if(e.key === 'ArrowUp'){
+      if(items[i - 1]) items[i - 1].focus(); else hsInput.focus();
+    }
+  });
+  hsClear.addEventListener('click', function(){
+    hsInput.value = '';
+    hsClear.classList.remove('on');
+    hsClose();
+    hsInput.focus();
+  });
+  document.addEventListener('click', function(e){
+    if(!hsWrap.contains(e.target)) hsClose();
+  });
 })();
 </script>
 <script>
@@ -1477,6 +1786,7 @@
       texts: c.parts.map(function(p){
         return norm([p.title, p.composer, p.arranger, p.soloist].join(' '));
       }),
+      name: norm(c.name + ' ' + (c.date || '')),
       open: false
     };
   });
@@ -1522,6 +1832,12 @@
       if(hits){
         concertHits++; songHits += hits;
         it.el.style.display = '';
+        setOpen(it, true);
+      } else if(tokens.every(function(t){ return it.name.indexOf(t) >= 0; })){
+        /* 연주회명으로 찾은 경우: 그 연주회를 펼쳐 곡목 전체를 보여줌 */
+        concertHits++; songHits += it.rows.length;
+        it.el.style.display = '';
+        it.rows.forEach(function(r){ r.classList.remove('hit', 'dim'); });
         setOpen(it, true);
       } else {
         it.el.style.display = 'none';
