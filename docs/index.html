@@ -374,7 +374,6 @@
     border-bottom:2.2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px)}
   .rep-item.open .rep-chev{transform:rotate(180deg);background:var(--blue);color:#fff}
   .rep-panel{padding:4px 20px 18px;border-top:1px dashed var(--line)}
-  .rep-note{color:var(--muted);font-size:14px;margin:14px 0 2px;word-break:keep-all}
   .rep-part{margin:16px 0 4px;font-size:14px;color:var(--red);letter-spacing:.08em;font-weight:900;word-break:keep-all}
   .rep-songs{list-style:none;margin:0;padding:0}
   .rep-song{display:flex;justify-content:space-between;gap:18px;padding:9px 10px;margin:0 -10px;
@@ -387,7 +386,6 @@
   .rep-song.hit{background:color-mix(in srgb,var(--gold) 24%,var(--surface))}
   .rep-song.dim{opacity:.45}
   .rep-empty{padding:16px 20px;opacity:.62}
-  .rep-empty .rep-note{margin:4px 0 0}
   .rep-none{text-align:center;color:var(--muted);padding:36px 16px;margin:0;display:none;word-break:keep-all}
   .rep-more{display:flex;justify-content:center;margin-top:22px}
   .rep-more button{min-height:52px;padding:12px 30px;border-radius:99px;border:1.5px solid var(--blue);
@@ -1422,7 +1420,6 @@
     if(!d) return '';
     return d.replace(/^(\d{4})-(\d{2})-(\d{2})/, '$1.$2.$3');
   }
-  function cleanNote(n){ return String(n || '').replace(/^>\s*/, ''); }
   function norm(s){ return String(s || '').toLowerCase().replace(/\s+/g, ''); }
 
   var totalSongs = 0;
@@ -1442,11 +1439,9 @@
   var html = '';
   REPERTOIRE.forEach(function(c, i){
     var date = fmtDate(c.date);
-    var note = cleanNote(c.note);
     if(!c.parts.length){
       html += '<article class="rep-item rep-empty"><span class="rep-title">' + esc(c.name) + '</span>' +
-        (date ? '<span class="rep-meta">' + esc(date) + '</span>' : '') +
-        (note ? '<p class="rep-note">' + esc(note) + '</p>' : '') + '</article>';
+        (date ? '<span class="rep-meta">' + esc(date) + '</span>' : '') + '</article>';
       return;
     }
     html += '<article class="rep-item">' +
@@ -1456,8 +1451,7 @@
         '<span class="rep-count">' + c.parts.length + '곡</span>' +
         '<span class="rep-chev" aria-hidden="true"></span>' +
       '</button>' +
-      '<div class="rep-panel" hidden>' +
-        (note ? '<p class="rep-note">' + esc(note) + '</p>' : '');
+      '<div class="rep-panel" hidden>';
     var lastPart = null;
     c.parts.forEach(function(p){
       if(p.part !== lastPart){
