@@ -240,6 +240,30 @@
   .roster{font-size:15px;color:var(--muted);padding-bottom:16px}
   .roster p{margin:0 0 8px}
   .roster b{color:var(--ink)}
+  /* 소개: SNS 링크 (유튜브·페이스북 등 추가 시 .sns-links 안에 항목을 늘리면 됩니다) */
+  .sns{margin-top:22px;display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:20px 24px;box-shadow:var(--shadow)}
+  .sns-text{flex:1;min-width:min(260px,100%)}
+  .sns-text b{display:block;font-size:18px;line-height:1.4}
+  .sns-text span{display:block;color:var(--muted);font-size:15px;margin-top:2px;word-break:keep-all}
+  .sns-links{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .sns-link{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 9px;min-height:52px;
+    padding:11px 20px;border-radius:99px;border:1.5px solid var(--blue);color:var(--blue);
+    font-weight:800;font-size:15.5px;text-decoration:none}
+  .sns-link svg{flex:none;width:21px;height:21px}
+  .sns-link .sns-handle{font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+  .sns-link:hover{background:var(--blue);color:#fff}
+  .sns-link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  @media (prefers-color-scheme: dark){
+    .sns-link{border-color:var(--gold);color:var(--gold-soft)}
+    .sns-link:hover{background:var(--gold);color:var(--navy)}
+  }
+  @media (max-width:560px){
+    .sns{padding:18px}
+    .sns-links,.sns-links li{width:100%}
+    .sns-link{width:100%;justify-content:center}
+  }
 
   /* 연습 */
   .practice{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -719,6 +743,28 @@
             </div>
           </details>
         </div>
+      </div>
+      <!-- SNS 링크: 유튜브·페이스북을 추가할 때는 아래 목록에 <li> 항목을 복사해 넣으면 됩니다 -->
+      <div class="sns">
+        <div class="sns-text">
+          <b>SNS에서 만나요</b>
+          <span>연주회 소식과 사진을 올려두고 있습니다.</span>
+        </div>
+        <ul class="sns-links">
+          <li>
+            <a class="sns-link" href="https://www.instagram.com/halla_windensemble/" target="_blank" rel="noopener noreferrer"
+               aria-label="한라윈드앙상블 인스타그램 @halla_windensemble (새 탭에서 열기)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+              </svg>
+              <span>인스타그램</span>
+              <span class="sns-handle">@halla_windensemble</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
