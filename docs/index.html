@@ -563,6 +563,26 @@
   .foot span{color:var(--muted);font-size:14px}
   .foot .right{margin-left:auto;text-align:right;color:var(--muted);font-size:14px}
 
+  /* ---------- 맨 위로 버튼 ---------- */
+  .to-top{position:fixed;right:20px;z-index:40;width:56px;height:56px;border-radius:50%;
+    bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border:1.5px solid var(--gold);background:var(--blue-deep);color:#fff;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    box-shadow:0 12px 28px rgba(6,44,99,.38);font:inherit;
+    opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;
+    transition:opacity .3s ease,transform .3s ease,visibility .3s,background .2s ease}
+  .to-top.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .to-top:hover{background:var(--blue)}
+  .to-top:active{transform:scale(.96)}
+  .to-top:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .to-top svg{width:20px;height:20px;flex:none}
+  .to-top span{font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.01em}
+  @media (max-width:560px){
+    .to-top{right:16px;width:52px;height:52px;
+      bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media (prefers-reduced-motion: reduce){ .to-top{transition:none;transform:none} }
+
   @media (max-width:860px){
     .hero-in{grid-template-columns:1fr;padding:44px 0 54px;gap:36px}
     .stats{grid-template-columns:repeat(2,1fr);gap:18px 12px}
@@ -1044,6 +1064,12 @@
     </div>
   </div>
 </footer>
+
+<!-- 맨 위로 버튼: 스크롤을 내렸을 때만 나타남 -->
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+  <span aria-hidden="true">맨 위로</span>
+</button>
 
 <!-- 사진 크게 보기 -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
@@ -1990,6 +2016,27 @@
   });
 
   resetBrowse();
+})();
+</script>
+
+<script>
+(function(){
+  /* 맨 위로 버튼: 어느 정도 스크롤했을 때만 표시 */
+  var btn = document.getElementById('toTop');
+  if(!btn) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    btn.classList.toggle('on', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+  btn.addEventListener('click', function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
 })();
 </script>
 </body>
