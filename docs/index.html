@@ -572,6 +572,7 @@
     opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;
     transition:opacity .3s ease,transform .3s ease,visibility .3s,background .2s ease}
   .to-top.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .to-top[hidden]{display:none}
   .to-top:hover{background:var(--blue)}
   .to-top:active{transform:scale(.96)}
   .to-top:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -811,7 +812,7 @@
         <div class="card">
           <span class="lbl">연습 장소</span>
           <div class="big serif">제주시 화북공단 연습실</div>
-          <p class="next-practice" id="nextPractice">연주회 다음 주는 정비기간이라 12월 15일(화)과 12월 18일(금)은 연습이 없습니다.<br />다음 연습은 <b>12월 22일(화) 19:30</b>입니다.</p>
+          <p class="next-practice" id="nextPractice">다음 연습은 <b>12월 22일(화) 19:30</b>입니다.</p>
         </div>
       </div>
     </div>
@@ -1066,7 +1067,7 @@
 </footer>
 
 <!-- 맨 위로 버튼: 스크롤을 내렸을 때만 나타남 -->
-<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
   <span aria-hidden="true">맨 위로</span>
 </button>
@@ -1110,8 +1111,8 @@
   var np = document.getElementById('nextPractice');
   var now = new Date(), days = ['일','월','화','수','목','금','토'];
   var concertDays = ['2026-12-11','2027-04-24'];
-  /* 연주회 다음 주 정비기간이라 연습이 없는 날 */
-  var noPracticeDays = {'2026-12-15':'정비기간','2026-12-18':'정비기간'};
+  /* 연습이 없는 날 (휴연일) */
+  var noPracticeDays = {};
   function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function fmt(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일('+days[d.getDay()]+')'; }
   var todayIsConcert = concertDays.indexOf(key(now)) >= 0;
@@ -1133,7 +1134,7 @@
     else if(todayNoPractice) msg += '오늘은 '+todayNoPractice+'이라 연습이 없습니다.<br />';
     var upcoming = skipped.filter(function(d){ return key(d) !== key(now); });
     if(upcoming.length){
-      msg += '연주회 다음 주는 정비기간이라 '+upcoming.map(fmt).join('과 ')+'은 연습이 없습니다.<br />';
+      msg += upcoming.map(fmt).join('과 ')+'은 연습이 없습니다.<br />';
     }
     msg += '다음 연습은 <b>'+label+' 19:30</b>입니다.';
     np.innerHTML = msg;
@@ -2027,7 +2028,19 @@
   var ticking = false;
   function update(){
     ticking = false;
-    btn.classList.toggle('on', window.scrollY > 600);
+    if(window.scrollY > 600){
+      if(btn.hidden){
+        btn.hidden = false;
+        window.requestAnimationFrame(function(){ btn.classList.add('on'); });
+      } else {
+        btn.classList.add('on');
+      }
+    } else if(!btn.hidden){
+      btn.classList.remove('on');
+      window.setTimeout(function(){
+        if(window.scrollY <= 600) btn.hidden = true;
+      }, 320);
+    }
   }
   window.addEventListener('scroll', function(){
     if(!ticking){ ticking = true; window.requestAnimationFrame(update); }
